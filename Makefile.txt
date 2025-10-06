@@ -1,0 +1,19 @@
+# Makefile for Historic Chart Loader
+
+CXX = g++
+CXXFLAGS = -Wall -std=c++17
+TARGET = historic_chart_app
+
+SRC = main.cpp historic_chart.cpp
+OBJ = $(SRC:.cpp=.o)
+
+all: $(TARGET)
+
+$(TARGET): $(OBJ)
+	$(CXX) $(CXXFLAGS) -o $@ $^
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJ) $(TARGET)
